@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mister's Review</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="header-top">
+                <h1><i class="fas fa-film"></i> Mister's Review <span id="año-actual">2026</span></h1>
+                <div class="stats" id="estadisticas">
+                    <span><i class="fas fa-chart-bar"></i> Total: <strong id="total-registros">0</strong></span>
+                    <span><i class="fas fa-video"></i> Películas: <strong id="total-peliculas">0</strong></span>
+                    <span><i class="fas fa-tv"></i> Series: <strong id="total-series">0</strong></span>
+                    <span><i class="fas fa-star"></i> Promedio: <strong id="promedio">0</strong></span>
+                </div>
+            </div>
+
+            <!-- Botón de modo oscuro -->
+            <div class="modo-oscuro-container">
+                <button id="btn-modo-oscuro" class="btn-modo-oscuro">
+                    <i class="fas fa-moon"></i> <span>Modo oscuro</span>
+                </button>
+            </div>
+            
+            <!-- MENÚ DE NAVEGACIÓN -->
+            <nav class="menu-navegacion">
+                <button class="menu-btn active" data-seccion="inicio">
+                    <i class="fas fa-home"></i> Inicio
+                </button>
+                <button class="menu-btn" data-seccion="peliculas">
+                    <i class="fas fa-film"></i> Películas
+                </button>
+                <button class="menu-btn" data-seccion="series">
+                    <i class="fas fa-tv"></i> Series
+                </button>
+                <button class="menu-btn" data-seccion="deportes">
+                    <i class="fas fa-futbol"></i> Deportes
+                </button>
+                <button class="menu-btn" data-seccion="espectaculos">
+                    <i class="fas fa-music"></i> Espectáculos
+                </button>
+                <button class="menu-btn" data-seccion="youtube">
+                    <i class="fab fa-youtube"></i> YouTube
+                </button>
+                <button class="menu-btn" data-seccion="otro">
+                    <i class="fas fa-ellipsis-h"></i> Otro
+                </button>
+                <button class="menu-btn" data-seccion="agregar">
+                    <i class="fas fa-plus-circle"></i> Agregar
+                </button>
+            </nav>
+        </header>
+
+        <!-- SECCIÓN: INICIO (Dashboard) -->
+        <section id="seccion-inicio" class="seccion-contenido active">
+            <!-- Calendario interactivo -->
+            <div class="calendario-container">
+                <div class="calendario-header">
+                    <button id="mes-anterior"><i class="fas fa-chevron-left"></i></button>
+                    <h3 id="mes-actual"></h3>
+                    <button id="mes-siguiente"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="calendario-grid">
+                    <div class="dias-semana-nombres">
+                        <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span>
+                        <span>Vie</span><span>Sáb</span><span>Dom</span>
+                    </div>
+                    <div id="dias-calendario" class="dias-grid"></div>
+                </div>
+                <div id="detalle-dia" class="detalle-dia">
+                    <h4><i class="fas fa-calendar-day"></i> Contenido del día seleccionado</h4>
+                    <div id="contenido-dia-seleccionado"></div>
+                </div>
+            </div>
+
+            <!-- Calendario rápido -->
+            <div class="calendario-rapido">
+                <h3><i class="fas fa-calendar-alt"></i> Selección rápida de fecha</h3>
+                <div id="dias-semana" class="dias-semana"></div>
+            </div>
+
+            <!-- Metas anuales -->
+            <div class="metas-container">
+                <div class="metas-header">
+                    <h3><i class="fas fa-bullseye"></i> Metas anuales 2026</h3>
+                    <button id="btn-editar-metas" class="btn-editar-metas">
+                        <i class="fas fa-pen"></i> Editar metas
+                    </button>
+                </div>
+                <div id="metas-contenido" class="metas-contenido">
+                    <div class="meta-item">
+                        <span class="meta-etiqueta"><i class="fas fa-film"></i> Películas:</span>
+                        <span id="meta-peliculas" class="meta-valor">0</span>
+                        <span class="meta-progreso" id="progreso-peliculas">0%</span>
+                        <div class="meta-barra">
+                            <div id="barra-peliculas" class="meta-barra-llena" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-etiqueta"><i class="fas fa-tv"></i> Series (episodios):</span>
+                        <span id="meta-series" class="meta-valor">0</span>
+                        <span class="meta-progreso" id="progreso-series">0%</span>
+                        <div class="meta-barra">
+                            <div id="barra-series" class="meta-barra-llena" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-etiqueta"><i class="fas fa-futbol"></i> Deportes:</span>
+                        <span id="meta-deportes" class="meta-valor">0</span>
+                        <span class="meta-progreso" id="progreso-deportes">0%</span>
+                        <div class="meta-barra">
+                            <div id="barra-deportes" class="meta-barra-llena" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-etiqueta"><i class="fas fa-music"></i> Espectáculos:</span>
+                        <span id="meta-espectaculos" class="meta-valor">0</span>
+                        <span class="meta-progreso" id="progreso-espectaculos">0%</span>
+                        <div class="meta-barra">
+                            <div id="barra-espectaculos" class="meta-barra-llena" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <span class="meta-etiqueta"><i class="fab fa-youtube"></i> YouTube:</span>
+                        <span id="meta-youtube" class="meta-valor">0</span>
+                        <span class="meta-progreso" id="progreso-youtube">0%</span>
+                        <div class="meta-barra">
+                            <div id="barra-youtube" class="meta-barra-llena" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                    <div class="meta-item meta-total">
+                        <span class="meta-etiqueta"><i class="fas fa-star"></i> Total:</span>
+                        <span id="meta-total" class="meta-valor">0</span>
+                        <span class="meta-progreso" id="progreso-total">0%</span>
+                        <div class="meta-barra">
+                            <div id="barra-total" class="meta-barra-llena" style="width: 0%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Modal para editar metas -->
+            <div id="modal-metas" class="modal-confirmacion" style="display:none;">
+                <div class="modal-confirmacion-content" style="max-width: 500px;">
+                    <h3><i class="fas fa-bullseye"></i> Editar metas anuales</h3>
+                    <p style="margin-bottom: 20px; text-align: left;">Establece tus objetivos para el año 2026:</p>
+                    
+                    <div style="display: grid; gap: 12px; text-align: left; margin-bottom: 20px;">
+                        <div>
+                            <label style="display: block; margin-bottom: 3px; font-weight: bold; color: #1a3c2a;">
+                                <i class="fas fa-film"></i> Películas:
+                            </label>
+                            <input type="number" id="input-meta-peliculas" min="0" value="0" style="width: 100%;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 3px; font-weight: bold; color: #1a3c2a;">
+                                <i class="fas fa-tv"></i> Series (episodios):
+                            </label>
+                            <input type="number" id="input-meta-series" min="0" value="0" style="width: 100%;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 3px; font-weight: bold; color: #1a3c2a;">
+                                <i class="fas fa-futbol"></i> Deportes:
+                            </label>
+                            <input type="number" id="input-meta-deportes" min="0" value="0" style="width: 100%;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 3px; font-weight: bold; color: #1a3c2a;">
+                                <i class="fas fa-music"></i> Espectáculos:
+                            </label>
+                            <input type="number" id="input-meta-espectaculos" min="0" value="0" style="width: 100%;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 3px; font-weight: bold; color: #1a3c2a;">
+                                <i class="fab fa-youtube"></i> YouTube:
+                            </label>
+                            <input type="number" id="input-meta-youtube" min="0" value="0" style="width: 100%;">
+                        </div>
+                        <div style="border-top: 2px solid #e8f0e8; padding-top: 12px;">
+                            <label style="display: block; margin-bottom: 3px; font-weight: bold; color: #1a3c2a;">
+                                <i class="fas fa-star"></i> Total (se calcula automáticamente):
+                            </label>
+                            <input type="number" id="input-meta-total" min="0" value="0" style="width: 100%; background: #e8f0e8;" readonly>
+                            <small style="color: #6b9e7a; display: block; margin-top: 3px;">
+                                <i class="fas fa-info-circle"></i> El total se actualiza automáticamente al sumar todos los campos
+                            </small>
+                        </div>
+                    </div>
+                    
+                    <div style="display: flex; gap: 10px; justify-content: center;">
+                        <button id="btn-cerrar-metas" class="btn-cancelar" style="flex: 1;">
+                            <i class="fas fa-times"></i> Cancelar
+                        </button>
+                        <button id="btn-guardar-metas" class="btn-confirmar" style="flex: 2;">
+                            <i class="fas fa-save"></i> Guardar metas
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ÚLTIMOS REGISTROS (solo 7) -->
+            <div class="registros-container">
+                <h2><i class="fas fa-clock"></i> Últimos registros</h2>
+                <div id="lista-ultimos"></div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PELÍCULAS -->
+        <section id="seccion-peliculas" class="seccion-contenido">
+            <div class="seccion-header">
+                <h2><i class="fas fa-film"></i> Películas vistas</h2>
+                <span class="contador" id="contador-peliculas">0</span>
+            </div>
+            <div id="lista-peliculas" class="lista-filtrada"></div>
+        </section>
+
+        <!-- SECCIÓN: SERIES -->
+        <section id="seccion-series" class="seccion-contenido">
+            <div class="seccion-header">
+                <h2><i class="fas fa-tv"></i> Series vistas</h2>
+                <span class="contador" id="contador-series">0</span>
+            </div>
+            <div id="lista-series" class="lista-filtrada"></div>
+        </section>
+
+        <!-- SECCIÓN: DEPORTES -->
+        <section id="seccion-deportes" class="seccion-contenido">
+            <div class="seccion-header">
+                <h2><i class="fas fa-futbol"></i> Eventos deportivos</h2>
+                <span class="contador" id="contador-deportes">0</span>
+            </div>
+            <div id="lista-deportes" class="lista-filtrada"></div>
+        </section>
+
+        <!-- SECCIÓN: ESPECTÁCULOS -->
+        <section id="seccion-espectaculos" class="seccion-contenido">
+            <div class="seccion-header">
+                <h2><i class="fas fa-music"></i> Espectáculos</h2>
+                <span class="contador" id="contador-espectaculos">0</span>
+            </div>
+            <div id="lista-espectaculos" class="lista-filtrada"></div>
+        </section>
+
+        <!-- SECCIÓN: YOUTUBE -->
+        <section id="seccion-youtube" class="seccion-contenido">
+            <div class="seccion-header">
+                <h2><i class="fab fa-youtube"></i> YouTube</h2>
+                <span class="contador" id="contador-youtube">0</span>
+            </div>
+            <div id="lista-youtube" class="lista-filtrada"></div>
+        </section>
+
+        <!-- SECCIÓN: OTRO -->
+        <section id="seccion-otro" class="seccion-contenido">
+            <div class="seccion-header">
+                <h2><i class="fas fa-ellipsis-h"></i> Otro</h2>
+                <span class="contador" id="contador-otro">0</span>
+            </div>
+            <div id="lista-otro" class="lista-filtrada"></div>
+        </section>
+
+        <!-- SECCIÓN: AGREGAR (Formulario) -->
+        <section id="seccion-agregar" class="seccion-contenido">
+            <div class="form-container">
+                <h2><i class="fas fa-plus-circle"></i> Agregar nuevo visionado</h2>
+                <form id="form-registro">
+                    <div class="form-row">
+                        <input type="date" id="fecha" required value="">
+                        <input type="text" id="titulo" placeholder="Título" required>
+                        <select id="tipo" required>
+                            <option value="">Tipo</option>
+                            <option value="pelicula"><i class="fas fa-film"></i> Película</option>
+                            <option value="serie"><i class="fas fa-tv"></i> Serie</option>
+                            <option value="deporte"><i class="fas fa-futbol"></i> Evento Deportivo</option>
+                            <option value="espectaculo"><i class="fas fa-music"></i> Espectáculo</option>
+                            <option value="youtube"><i class="fab fa-youtube"></i> YouTube</option>
+                            <option value="otro"><i class="fas fa-ellipsis-h"></i> Otro</option>
+                        </select>
+                    </div>
+                    
+                    <!-- Campos específicos para series -->
+                    <div class="form-row serie-extra" style="display:none;">
+                        <div class="serie-selector">
+                            <label style="display:block; margin-bottom:5px; font-weight:bold; color:#1a3c2a;">
+                                <i class="fas fa-list"></i> Tipo de serie:
+                            </label>
+                            <div style="display:flex; gap:10px;">
+                                <button type="button" id="btn-serie-existente" class="btn-opcion-serie active" onclick="seleccionarOpcionSerie('existente')">
+                                    <i class="fas fa-folder-open"></i> Serie existente
+                                </button>
+                                <button type="button" id="btn-serie-nueva" class="btn-opcion-serie" onclick="seleccionarOpcionSerie('nueva')">
+                                    <i class="fas fa-plus-circle"></i> Nueva serie
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Selector de series existentes -->
+                        <div id="selector-series-existente" style="margin-top:10px;">
+                            <select id="serie-existente" style="width:100%;">
+                                <option value="">Selecciona una serie...</option>
+                            </select>
+                        </div>
+                        
+                        <!-- Campo para nueva serie -->
+                        <div id="campo-serie-nueva" style="display:none; margin-top:10px;">
+                            <input type="text" id="titulo-serie-nueva" placeholder="Nombre de la nueva serie" style="width:100%;">
+                        </div>
+                        
+                        <!-- Campos de temporada y episodio -->
+                        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px; margin-top:10px;">
+                            <input type="number" id="temporada" placeholder="Temporada (número)" min="1" style="width:100%;">
+                            <input type="number" id="episodio" placeholder="Episodio (número)" min="1" style="width:100%;">
+                        </div>
+                    </div>
+                    
+                    <!-- Campos específicos para deportes -->
+                    <div class="deporte-extra" style="display:none;">
+                        <div class="form-row">
+                            <select id="deporte" required>
+                                <option value="">Selecciona deporte</option>
+                                <option value="futbol"><i class="fas fa-futbol"></i> Fútbol</option>
+                                <option value="baloncesto"><i class="fas fa-basketball-ball"></i> Baloncesto</option>
+                                <option value="tenis"><i class="fas fa-tennis-ball"></i> Tenis</option>
+                                <option value="beisbol"><i class="fas fa-baseball-ball"></i> Béisbol</option>
+                                <option value="f1"><i class="fas fa-car"></i> Fórmula 1</option>
+                                <option value="boxeo"><i class="fas fa-boxing-glove"></i> Boxeo/MMA</option>
+                                <option value="natacion"><i class="fas fa-swimmer"></i> Natación</option>
+                                <option value="atletismo"><i class="fas fa-running"></i> Atletismo</option>
+                                <option value="ciclismo"><i class="fas fa-bicycle"></i> Ciclismo</option>
+                                <option value="rugby"><i class="fas fa-football-ball"></i> Rugby</option>
+                                <option value="otro"><i class="fas fa-asterisk"></i> Otro</option>
+                            </select>
+                            <input type="text" id="competicion" placeholder="Competición (ej: Champions League)">
+                        </div>
+                        <div class="form-row">
+                            <input type="text" id="equipo_local" placeholder="Equipo/Participante Local">
+                            <input type="text" id="equipo_visitante" placeholder="Equipo/Participante Visitante">
+                            <input type="text" id="resultado" placeholder="Resultado (ej: 2-1)">
+                        </div>
+                    </div>
+                    
+                    <div class="form-row">
+                        <select id="calificacion" required>
+                            <option value="">Calificación</option>
+                            <option value="5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Excelente</option>
+                            <option value="4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Muy buena</option>
+                            <option value="3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Buena</option>
+                            <option value="2"><i class="fas fa-star"></i><i class="fas fa-star"></i> Regular</option>
+                            <option value="1"><i class="fas fa-star"></i> Mala</option>
+                        </select>
+                        <input type="text" id="plataforma" placeholder="Plataforma (Netflix, TV, Estadio, etc.)">
+                    </div>
+                    
+                    <textarea id="comentario" placeholder="Comentario (opcional)" rows="2"></textarea>
+                    <button type="submit"><i class="fas fa-save"></i> Guardar Registro</button>
+                </form>
+            </div>
+        </section>
+    </div>
+
+    <!-- ============================================
+     MODAL DE EDICIÓN
+     ============================================ -->
+    <div id="modal-editar" class="modal" style="display:none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2><i class="fas fa-edit"></i> Editar registro</h2>
+                <button class="modal-close" onclick="cerrarModal()">&times;</button>
+            </div>
+            
+            <form id="form-editar">
+                <input type="hidden" id="edit-id">
+                
+                <div class="form-row">
+                    <input type="date" id="edit-fecha" required>
+                    <input type="text" id="edit-titulo" placeholder="Título" required>
+                    <select id="edit-tipo" required>
+                        <option value="">Tipo</option>
+                        <option value="pelicula"><i class="fas fa-film"></i> Película</option>
+                        <option value="serie"><i class="fas fa-tv"></i> Serie</option>
+                        <option value="deporte"><i class="fas fa-futbol"></i> Evento Deportivo</option>
+                        <option value="espectaculo"><i class="fas fa-music"></i> Espectáculo</option>
+                        <option value="youtube"><i class="fab fa-youtube"></i> YouTube</option>
+                        <option value="otro"><i class="fas fa-ellipsis-h"></i> Otro</option>
+                    </select>
+                </div>
+                
+                <!-- Campos específicos para series -->
+                <div class="form-row serie-extra-edit" style="display:none;">
+                    <input type="number" id="edit-temporada" placeholder="Temporada (número)" min="1">
+                    <input type="number" id="edit-episodio" placeholder="Episodio (número)" min="1">
+                </div>
+                
+                <!-- Campos específicos para deportes -->
+                <div class="deporte-extra-edit" style="display:none;">
+                    <div class="form-row">
+                        <select id="edit-deporte">
+                            <option value="">Selecciona deporte</option>
+                            <option value="futbol"><i class="fas fa-futbol"></i> Fútbol</option>
+                            <option value="baloncesto"><i class="fas fa-basketball-ball"></i> Baloncesto</option>
+                            <option value="tenis"><i class="fas fa-tennis-ball"></i> Tenis</option>
+                            <option value="beisbol"><i class="fas fa-baseball-ball"></i> Béisbol</option>
+                            <option value="f1"><i class="fas fa-car"></i> Fórmula 1</option>
+                            <option value="boxeo"><i class="fas fa-boxing-glove"></i> Boxeo/MMA</option>
+                            <option value="natacion"><i class="fas fa-swimmer"></i> Natación</option>
+                            <option value="atletismo"><i class="fas fa-running"></i> Atletismo</option>
+                            <option value="ciclismo"><i class="fas fa-bicycle"></i> Ciclismo</option>
+                            <option value="rugby"><i class="fas fa-football-ball"></i> Rugby</option>
+                            <option value="otro"><i class="fas fa-asterisk"></i> Otro</option>
+                        </select>
+                        <input type="text" id="edit-competicion" placeholder="Competición (ej: Champions League)">
+                    </div>
+                    <div class="form-row">
+                        <input type="text" id="edit-equipo_local" placeholder="Equipo/Participante Local">
+                        <input type="text" id="edit-equipo_visitante" placeholder="Equipo/Participante Visitante">
+                        <input type="text" id="edit-resultado" placeholder="Resultado (ej: 2-1)">
+                    </div>
+                </div>
+                
+                <div class="form-row">
+                    <select id="edit-calificacion" required>
+                        <option value="">Calificación</option>
+                        <option value="5"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Excelente</option>
+                        <option value="4"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Muy buena</option>
+                        <option value="3"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i> Buena</option>
+                        <option value="2"><i class="fas fa-star"></i><i class="fas fa-star"></i> Regular</option>
+                        <option value="1"><i class="fas fa-star"></i> Mala</option>
+                    </select>
+                    <input type="text" id="edit-plataforma" placeholder="Plataforma (Netflix, TV, Estadio, etc.)">
+                </div>
+                
+                <textarea id="edit-comentario" placeholder="Comentario (opcional)" rows="2"></textarea>
+                
+                <div class="modal-buttons">
+                    <button type="button" class="btn-cancelar" onclick="cerrarModal()"><i class="fas fa-times"></i> Cancelar</button>
+                    <button type="submit" class="btn-actualizar"><i class="fas fa-save"></i> Actualizar</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+     <!-- ============================================
+     MODAL DE CONFIRMACIÓN (Mensajes flotantes)
+     ============================================ -->
+    <div id="modal-confirmacion" class="modal-confirmacion" style="display:none;">
+        <div class="modal-confirmacion-content">
+            <div class="modal-confirmacion-icono" id="confirmacion-icono">
+                <i class="fas fa-check-circle"></i>
+            </div>
+            <h3 id="confirmacion-titulo">¡Éxito!</h3>
+            <p id="confirmacion-mensaje">Operación completada correctamente.</p>
+            <button id="confirmacion-boton" class="btn-confirmar">
+                <i class="fas fa-check"></i> Aceptar
+            </button>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
