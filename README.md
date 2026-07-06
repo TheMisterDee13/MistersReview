@@ -23,3 +23,23 @@ Diario cinematográfico personal para registrar y organizar todo lo que ves.
 1. Clonar el repositorio:
 ```bash
 git clone https://github.com/TuUsuario/mi-diario-cinefilo.git
+
+2. Instalar dependencias:
+cd MistersReview
+npm install
+
+Configurar PostgreSQL:
+Puerto: 5433
+Base de datos: cine_diario
+Usuario: postgres
+Contraseña: Ingresa tu contraseña
+
+Iniciar el servidor:
+node server.js
+Abrir navegador en: http://localhost:3000
+
+👤 Autor
+Manuel Benaventa "Mister" - Proyecto personal
+
+📝 Licencia
+Este proyecto es de uso personal.
